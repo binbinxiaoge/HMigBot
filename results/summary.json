@@ -1,0 +1,21 @@
+{
+  "name": "HMigBot",
+  "benchmark": "SWE-PolyBench Verified",
+  "model": "Claude Opus 4.8",
+  "instances": 382,
+  "resolved": 196,
+  "pass_rate": 0.5131,
+  "by_language": {
+    "Python": {"resolved": 70, "total": 113, "rate": 0.6195},
+    "TypeScript": {"resolved": 53, "total": 100, "rate": 0.53},
+    "JavaScript": {"resolved": 43, "total": 100, "rate": 0.43},
+    "Java": {"resolved": 30, "total": 69, "rate": 0.4348}
+  },
+  "by_task_category": {
+    "Bug Fix": {"resolved": 156, "total": 299, "rate": 0.5217},
+    "Feature": {"resolved": 35, "total": 70, "rate": 0.5},
+    "Refactoring": {"resolved": 5, "total": 13, "rate": 0.3846}
+  },
+  "submission_pr": "https://github.com/amazon-science/SWE-PolyBench/pull/37",
+  "official_submission": "https://github.com/amazon-science/SWE-PolyBench/tree/submission/evaluation/PBVerified/20260623_migbot_claude-opus-4-8"
+}
