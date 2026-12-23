@@ -1,21 +1,50 @@
 {
   "name": "HMigBot",
   "benchmark": "SWE-PolyBench Verified",
-  "model": "Claude Opus 4.8",
+  "model": "Claude Opus 5.6",
+  "effort": "high",
+  "evaluation_status": "local",
   "instances": 382,
-  "resolved": 196,
-  "pass_rate": 0.5131,
+  "resolved": 295,
+  "pass_rate": 0.7723,
   "by_language": {
-    "Python": {"resolved": 70, "total": 113, "rate": 0.6195},
-    "TypeScript": {"resolved": 53, "total": 100, "rate": 0.53},
-    "JavaScript": {"resolved": 43, "total": 100, "rate": 0.43},
-    "Java": {"resolved": 30, "total": 69, "rate": 0.4348}
+    "Java": {
+      "resolved": 50,
+      "total": 69,
+      "rate": 0.7246
+    },
+    "JavaScript": {
+      "resolved": 70,
+      "total": 100,
+      "rate": 0.7
+    },
+    "TypeScript": {
+      "resolved": 78,
+      "total": 100,
+      "rate": 0.78
+    },
+    "Python": {
+      "resolved": 97,
+      "total": 113,
+      "rate": 0.8584
+    }
   },
   "by_task_category": {
-    "Bug Fix": {"resolved": 156, "total": 299, "rate": 0.5217},
-    "Feature": {"resolved": 35, "total": 70, "rate": 0.5},
-    "Refactoring": {"resolved": 5, "total": 13, "rate": 0.3846}
+    "Bug Fix": {
+      "resolved": 233,
+      "total": 299,
+      "rate": 0.7793
+    },
+    "Feature": {
+      "resolved": 54,
+      "total": 70,
+      "rate": 0.7714
+    },
+    "Refactoring": {
+      "resolved": 8,
+      "total": 13,
+      "rate": 0.6154
+    }
   },
-  "submission_pr": "https://github.com/amazon-science/SWE-PolyBench/pull/37",
-  "official_submission": "https://github.com/amazon-science/SWE-PolyBench/tree/submission/evaluation/PBVerified/20260623_migbot_claude-opus-4-8"
+  "predictions_sha256": "7e94495b97524f199efbd464e5a826f995eaf04afccbfef8b29dc6f580e337e4"
 }

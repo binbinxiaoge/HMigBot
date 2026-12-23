@@ -1,50 +1,35 @@
 <p align="center">
-  <img src="assets/hmigbot-logo.png" alt="HMigBot logo" width="320">
+  <img src="assets/hmigbot-logo.png" alt="HMigBot logo" width="280">
 </p>
 
 # HMigBot
 
-HMigBot is a single autonomous software-engineering agent evaluated on
-SWE-PolyBench Verified with Claude Opus 4.8.
+HMigBot is a single software engineering agent that turns an issue into a tested change. It looks at how the project has handled similar cases, writes regression tests and checks its implementation in an isolated copy of the repository.
 
-## Verified Result
+## SWE-PolyBench Verified
 
-**196/382 resolved (51.31%)**
+**295/382 resolved (77.23%)** in our local evaluation with Claude Opus 5.6 at high effort.
 
 | Language | Resolved | Rate |
 |---|---:|---:|
-| Python | 70/113 | 61.95% |
-| TypeScript | 53/100 | 53.00% |
-| JavaScript | 43/100 | 43.00% |
-| Java | 30/69 | 43.48% |
+| Java | 50/69 | 72.46% |
+| JavaScript | 70/100 | 70.00% |
+| TypeScript | 78/100 | 78.00% |
+| Python | 97/113 | 85.84% |
+| **Overall** | **295/382** | **77.23%** |
 
-| Task category | Resolved | Rate |
-|---|---:|---:|
-| Bug Fix | 156/299 | 52.17% |
-| Feature | 35/70 | 50.00% |
-| Refactoring | 5/13 | 38.46% |
+[SWE-PolyBench leaderboard](https://amazon-science.github.io/SWE-PolyBench/)
 
-The submitted prediction set contains one final patch per instance. The
-unchanged patch for `langchain-ai__langchain-5450` was re-evaluated after
-resolving evaluation-environment dependency compatibility and passed its one
-F2P and four P2P tests, producing the final verified total above.
+## How the agent works
 
-## System Overview
+1. **Find precedent.** Read the issue, trace the affected code and inspect how related behavior has been tested. Search the repository's history at or before its base commit.
+2. **Write tests.** Turn the example in the issue into an executable check. Look for similar inputs and cases that must keep working.
+3. **Implement and verify.** Run the tests, revise the code and check existing behavior. Keep the tests for review and export the implementation changes as a single patch.
 
-HMigBot combines a single-agent free workflow with repository search, patch
-editing, persistent scratchpad state, task-intent routing, structured Feature
-planning, compile/test feedback when available, and guarded termination and
-rollback behavior.
+Each task runs in a network-disabled container. The agent uses HMigBot's shell, file viewer, editor and file creation tools. A separate evaluator grades the frozen patch. The agent receives no evaluation results.
 
-## Public Artifacts
+## Results and history
 
-- [SWE-PolyBench Verified leaderboard](https://amazon-science.github.io/SWE-PolyBench/)
-- [Merged submission pull request](https://github.com/amazon-science/SWE-PolyBench/pull/37)
-- [Official submission package](https://github.com/amazon-science/SWE-PolyBench/tree/submission/evaluation/PBVerified/20260623_migbot_claude-opus-4-8)
-- [Machine-readable result summary](results/summary.json)
-- [`langchain-ai__langchain-5450` verification result](results/langchain-ai__langchain-5450_result.json)
+[Local result summary](results/summary.json) · [Example evaluation record](results/langchain-ai__langchain-5450_result.json) · [Earlier submission](https://github.com/amazon-science/SWE-PolyBench/tree/0b2baa20cc69618828f974993677362f63ac64eb/evaluation/PBVerified/20260623_migbot_claude-opus-4-8)
 
-The complete submitted predictions, trajectories, evaluation results, metrics,
-and temporal-history isolation audit are preserved in the official submission
-package. This repository is the public result and project-information page;
-the agent implementation is not released as open source.
+This repository documents HMigBot and its results. The agent implementation is private.
