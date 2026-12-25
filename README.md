@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/hmigbot-logo.png" alt="HMigBot logo" width="280">
+  <img src="assets/hmbot-logo.png" alt="HMBot logo" width="280">
 </p>
 
-# HMigBot
+# HMBot
 
-HMigBot is a single software engineering agent that turns an issue into a tested change. It looks at how the project has handled similar cases, writes regression tests and checks its implementation in an isolated copy of the repository.
+HMBot is a single software engineering agent that turns an issue into a tested change. It looks at how the project has handled similar cases, writes regression tests and checks its implementation in an isolated copy of the repository.
 
 ## SWE-PolyBench Verified
 
@@ -26,10 +26,10 @@ HMigBot is a single software engineering agent that turns an issue into a tested
 2. **Write tests.** Turn the example in the issue into an executable check. Look for similar inputs and cases that must keep working.
 3. **Implement and verify.** Run the tests, revise the code and check existing behavior. Keep the tests for review and export the implementation changes as a single patch.
 
-Each task runs in a network-disabled container. The agent uses HMigBot's shell, file viewer, editor and file creation tools. A separate evaluator grades the frozen patch. The agent receives no evaluation results.
+Each task runs in a network-disabled container. The agent uses HMBot's shell, file viewer, editor and file creation tools. A separate evaluator grades the frozen patch. The agent receives no evaluation results.
 
 ## Results and history
 
 [Local result summary](results/summary.json) · [Example evaluation record](results/langchain-ai__langchain-5450_result.json) · [Earlier submission](https://github.com/amazon-science/SWE-PolyBench/tree/0b2baa20cc69618828f974993677362f63ac64eb/evaluation/PBVerified/20260623_migbot_claude-opus-4-8)
 
-This repository documents HMigBot and its results. The agent implementation is private.
+This repository documents HMBot and its results. The agent implementation is private.
